@@ -1,3 +1,5 @@
+#![cfg(target_os = "linux")]
+
 use talune_audio_interface::{OutputFactory, OutputMode, PcmFormat};
 use talune_audio_linux::LinuxFactory;
 
