@@ -15,6 +15,9 @@ CoreAudio. Não contém domínio, cliente de transporte, contrato nem UI.
 | Windows | Servidor de sessão do pipe: `Hello`, snapshot, `seq`, assinatura e encerramento |
 | Windows | DPAPI, escrita atômica do cofre e worker dedicado |
 | Apple | CoreAudio shared/hog, negociação de formato físico e bit-perfect |
+| Linux | backend ALSA shared/exclusive (`linux/`) |
+| Linux | cofre Secret Service (`linux/secret`) |
+| Sessão | servidor de sessão do pipe (`session/`) |
 
 Fora do escopo: catálogo, auth, biblioteca, fila, decode, normalização de
 `trackResult`/`lyricsResult`, UI, janela, empacotamento, cliente do named pipe,
@@ -26,12 +29,16 @@ supervisão de processo e o conteúdo do snapshot.
 interface/          portas de saída e tipos de áudio
 windows/sidecar/    saída WASAPI, primitivas do named pipe e servidor de sessão
 windows/secret/     cofre DPAPI, segredo e worker dedicado
-apple/apple-audio/  saída CoreAudio
+linux/              backend ALSA shared/exclusive
+linux/secret/       cofre Secret Service
+session/            servidor de sessão do pipe
+apple/apple-audio/  saída CoreAudio (workspace próprio em `apple/`)
 ```
 
-São duas árvores Cargo. A raiz cobre `interface`, `windows/sidecar` e
-`windows/secret`. `apple/` tem workspace próprio porque o módulo CoreAudio
-depende do SDK da Apple.
+A raiz cobre `interface`, `windows/sidecar`, `windows/secret`, `linux`,
+`linux/secret` e `session` (versão `1.2.0`). `apple/` está excluído do
+workspace raiz e tem Cargo próprio (`apple/Cargo.toml`) porque o módulo
+CoreAudio depende do SDK da Apple.
 
 ## Fronteiras
 
@@ -49,7 +56,7 @@ depende do SDK da Apple.
 
 ## Comandos
 
-Windows, na raiz:
+Na raiz (Windows e Linux):
 
 ```powershell
 cargo fmt --all --check
@@ -95,7 +102,7 @@ Windows: `[Environment]::SetEnvironmentVariable('CARGO_TARGET_DIR', "$env:LOCALA
 | `talune-core` | núcleo portátil e transporte do engine |
 | `talune-audio` | este repo: áudio nativo |
 | `talune-design` | tokens, tipografia e assets |
-| `talune-client` | shell Tauri, UI e áudio nativo de mobile |
+| `talune-app` | canal de distribuição; `client/` com shell Tauri, UI e `engine/` |
 
 A raiz `Velora Audio/` é um repo meta; só versiona configuração e skills.
 
