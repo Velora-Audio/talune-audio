@@ -2,14 +2,13 @@
 name = "talune-audio-apple"
 version = "1.0.0"
 edition = "2021"
-license = "LicenseRef-Proprietary"
+license = "FSL-1.1-ALv2"
 repository = "https://github.com/Velora-Audio/talune-audio"
-publish = false
 description = "Saída CoreAudio do Talune Audio"
 
 [dependencies]
 anyhow = "1"
-talune-audio-interface = { path = "../../interface" }
+talune-audio-interface = { path = "../../interface", version = "1.2.0" }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 coreaudio-rs = "0.14"

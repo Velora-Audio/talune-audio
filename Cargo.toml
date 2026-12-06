@@ -1,20 +1,20 @@
 [workspace]
 resolver = "2"
-members = ["interface", "windows/sidecar", "windows/secret"]
+members = ["interface", "windows/sidecar", "windows/secret", "linux", "linux/secret", "session"]
 exclude = ["apple"]
 
 [workspace.package]
-version = "1.1.0"
+version = "1.2.0"
 edition = "2021"
-license = "LicenseRef-Proprietary"
+license = "FSL-1.1-ALv2"
 repository = "https://github.com/Velora-Audio/talune-audio"
 
 [workspace.dependencies]
 anyhow = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-talune-audio-interface = { path = "interface" }
-tokio = { version = "1", features = ["net", "io-util", "sync", "macros"] }
+talune-audio-interface = { path = "interface", version = "1.2.0" }
+tokio = { version = "1", features = ["net", "io-util", "sync", "macros", "rt-multi-thread", "time"] }
 wasapi = "0.26"
 windows = { version = "0.62", features = [
   "Win32_Foundation",
